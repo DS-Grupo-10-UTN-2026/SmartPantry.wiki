@@ -1,4 +1,4 @@
-Esta página documenta las decisiones estructurales, los componentes lógicos y la distribución de ejecución adoptadas para el desarrollo del sistema[cite: 3].
+Esta página documenta las decisiones estructurales, los componentes lógicos y la distribución de ejecución adoptadas para el desarrollo del sistema.
 
 1. Arquitectura Adoptada
 
@@ -9,9 +9,9 @@ Características principales:
 2. Separación lógica estricta en capas: Presentación, Aplicación, Dominio e Infraestructura.
 3. Distribución de responsabilidades: La capa Application coordina casos de uso; Domain contiene el modelo y las reglas de negocio; EntityFrameworkCore resuelve la persistencia relacional; HttpApi/Host expone los endpoints de la API; y Angular implementa la interfaz de usuario interactiva.
 
-Ventaja principal: Menor complejidad operativa para desarrollar, probar y desplegar de forma integral durante la cursada[cite: 3, 5].
+Ventaja principal: Menor complejidad operativa para desarrollar, probar y desplegar de forma integral durante la cursada.
 
-Riesgo principal:** Posible acoplamiento interno entre componentes si no se respetan rigurosamente las fronteras y responsabilidades de cada capa[cite: 3, 5].
+Riesgo principal: Posible acoplamiento interno entre componentes si no se respetan rigurosamente las fronteras y responsabilidades de cada capa.
 
 ---
 
