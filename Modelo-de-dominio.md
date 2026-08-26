@@ -13,15 +13,17 @@ Las siguientes acciones delimitan el comportamiento esencial del negocio:
 ---
 
 2. Diagrama Conceptual de Clases y Aggregates
+
 El diagrama conceptual representa las entidades y objetos de valor agrupados por sus límites de consistencia (Aggregates), incorporando los servicios de aplicación y repositorios correspondientes sin métodos ni atributos internos.
 
 ---
 
 3. Invariantes del Modelo
-Reglas de negocio que deben cumplirse estrictamente después de cada operación:
-Cantidad no negativa: La cantidad de un ítem dentro de la despensa no puede ser menor o igual a cero.
-Propiedad exclusiva: Solo el usuario propietario de la despensa puede leer, modificar o administrar sus ítems, notas y alertas.
-Identidad única por código de barras: Un producto interno guardado se identifica de manera unívoca por su código de barras externo[cite: 6].
-* **No duplicidad activa:** Un mismo producto activo no se duplica de manera redundante dentro de la misma despensa del usuario[cite: 3, 4].
 
-*Nota de Domain Services:* La validación cruzada de alérgenos y preferencias se gestiona mediante un servicio de dominio especializado que evalúa las reglas de compatibilidad alimentaria sin pertenecer exclusivamente a una única entidad[cite: 3, 4].
+Reglas de negocio que deben cumplirse estrictamente después de cada operación:
+1. Cantidad no negativa: La cantidad de un ítem dentro de la despensa no puede ser menor o igual a cero.
+2. Propiedad exclusiva: Solo el usuario propietario de la despensa puede leer, modificar o administrar sus ítems, notas y alertas.
+3. Identidad única por código de barras: Un producto interno guardado se identifica de manera unívoca por su código de barras externo.
+4. No duplicidad activa: Un mismo producto activo no se duplica de manera redundante dentro de la misma despensa del usuario.
+
+Nota de Domain Services:La validación cruzada de alérgenos y preferencias se gestiona mediante un servicio de dominio especializado que evalúa las reglas de compatibilidad alimentaria sin pertenecer exclusivamente a una única entidad.
