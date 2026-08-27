@@ -26,6 +26,16 @@ flowchart TB
         PantryItem --> Quantity
         PantryItem --> ExpirationDate
     end
+
+    subgraph ProductAggregate["Product Aggregate"]
+        Product["«AggregateRoot»<br/>Product"]
+    end
+
+    subgraph DietaryProfileAggregate["DietaryProfile Aggregate"]
+        DietaryProfile["«AggregateRoot»<br/>DietaryProfile"]
+        Preference["«ValueObject»<br/>Preference"]
+        DietaryProfile --> Preference
+    end
 ```
 
 ---
