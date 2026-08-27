@@ -36,6 +36,14 @@ flowchart TB
         Preference["«ValueObject»<br/>Preference"]
         DietaryProfile --> Preference
     end
+
+    ProductAppService["«ApplicationService»<br/>ProductAppService"]
+    PantryAppService["«ApplicationService»<br/>PantryAppService"]
+    DietaryProfileAppService["«ApplicationService»<br/>DietaryProfileAppService"]
+    IProductRepository["«Repository»<br/>IProductRepository"]
+    IPantryRepository["«Repository»<br/>IPantryRepository"]
+    IDietaryProfileRepository["«Repository»<br/>IDietaryProfileRepository"]
+    AllergenMatchingService["«DomainService»<br/>AllergenMatchingService"]
 ```
 
 ---
