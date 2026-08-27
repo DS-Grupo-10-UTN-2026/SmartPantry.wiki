@@ -15,6 +15,18 @@ Las siguientes acciones delimitan el comportamiento esencial del negocio:
 2. Diagrama Conceptual de Clases y Aggregates
 
 El diagrama conceptual representa las entidades y objetos de valor agrupados por sus límites de consistencia (Aggregates), incorporando los servicios de aplicación y repositorios correspondientes sin métodos ni atributos internos.
+```mermaid
+flowchart TB
+    subgraph PantryAggregate["Pantry Aggregate"]
+        Pantry["«AggregateRoot»<br/>Pantry"]
+        PantryItem["«Entity»<br/>PantryItem"]
+        Quantity["«ValueObject»<br/>Quantity"]
+        ExpirationDate["«ValueObject»<br/>ExpirationDate"]
+        Pantry --> PantryItem
+        PantryItem --> Quantity
+        PantryItem --> ExpirationDate
+    end
+```
 
 ---
 
