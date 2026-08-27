@@ -48,3 +48,21 @@ Representación conceptual de dónde se ejecuta cada parte de la solución en un
 2. Servidor de Aplicación: Aloja el backend desarrollado en ASP.NET Core y el framework ABP.
 3. Servidor de Base de Datos: Almacena de forma persistente la información relacional de la aplicación.
 4. Sistema Externo: Interconecta mediante HTTPS con la API REST de Open Food Facts para la consulta pública de productos envasados.
+
+```mermaid
+flowchart LR
+    Angular["Angular"]
+    HttpApi["HttpApi / Host"]
+    Application["Application"]
+    Domain["Domain"]
+    EFCore["EntityFrameworkCore"]
+    DB[("Base de datos")]
+    OFF[["Open Food Facts"]]
+
+    Angular -->|HTTP| HttpApi
+    HttpApi --> Application
+    Application --> Domain
+    Application --> EFCore
+    EFCore --> DB
+    Application -->|interfaz propia| OFF
+```
