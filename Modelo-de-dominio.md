@@ -18,23 +18,23 @@ El diagrama conceptual representa las entidades y objetos de valor agrupados por
 ```mermaid
 flowchart TB
     subgraph PantryAggregate["Pantry Aggregate"]
-        Pantry["«AggregateRoot»<br/>Pantry"]
-        PantryItem["«Entity»<br/>PantryItem"]
-        Quantity["«ValueObject»<br/>Quantity"]
-        ExpirationDate["«ValueObject»<br/>ExpirationDate"]
-        Pantry --> PantryItem
+        Pantry["«AggregateRoot»<br/>Pantry<br/>UserId"]
+        PantryItem["«Entity»<br/>PantryItem<br/>Status"]
+        Quantity["«ValueObject»<br/>Quantity<br/>Value, Unit"]
+        ExpirationDate["«ValueObject»<br/>ExpirationDate<br/>Date"]
+        Pantry -->|"1..0..*"| PantryItem
         PantryItem --> Quantity
         PantryItem --> ExpirationDate
     end
 
     subgraph ProductAggregate["Product Aggregate"]
-        Product["«AggregateRoot»<br/>Product"]
+        Product["«AggregateRoot»<br/>Product<br/>Barcode, Name"]
     end
 
     subgraph DietaryProfileAggregate["DietaryProfile Aggregate"]
-        DietaryProfile["«AggregateRoot»<br/>DietaryProfile"]
-        Preference["«ValueObject»<br/>Preference"]
-        DietaryProfile --> Preference
+        DietaryProfile["«AggregateRoot»<br/>DietaryProfile<br/>UserId"]
+        Preference["«ValueObject»<br/>Preference<br/>Ingredient"]
+        DietaryProfile -->|"1..0..*"| Preference
     end
 
     ProductAppService["«ApplicationService»<br/>ProductAppService"]
