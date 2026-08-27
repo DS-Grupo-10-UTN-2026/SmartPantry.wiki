@@ -51,18 +51,21 @@ Representación conceptual de dónde se ejecuta cada parte de la solución en un
 
 ```mermaid
 flowchart LR
-    Angular["Angular"]
-    HttpApi["HttpApi / Host"]
-    Application["Application"]
-    Domain["Domain"]
-    EFCore["EntityFrameworkCore"]
-    DB[("Base de datos")]
+    subgraph Cliente
+        Browser["Navegador del usuario"]
+    end
+
+    subgraph ServidorDeAplicacion["Servidor de Aplicación"]
+        App["ASP.NET Core + ABP"]
+    end
+
+    subgraph ServidorDeDatos["Servidor de Base de Datos"]
+        SQL[("SQL Server")]
+    end
+
     OFF[["Open Food Facts"]]
 
-    Angular -->|HTTP| HttpApi
-    HttpApi --> Application
-    Application --> Domain
-    Application --> EFCore
-    EFCore --> DB
-    Application -->|interfaz propia| OFF
+    Browser -->|HTTPS| App
+    App --> SQL
+    App -->|HTTPS| OFF
 ```
